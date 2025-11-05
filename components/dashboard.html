@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>Webhook Dashboard - Doku Webhook</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🚀 Doku Webhook Dashboard</h1>
+        <p>Monitor and manage your webhook requests in real-time</p>
+      </div>
+
+      <div class="webhook-status">
+        <h2>
+          <span class="status-indicator"></span>
+          Doku Webhook is Active
+        </h2>
+        <p>Your Doku Webhook endpoint is ready to receive requests</p>
+        <div class="webhook-url" id="webhookUrl">
+          <!-- Webhook URL will be set by JavaScript -->
+        </div>
+        <button class="copy-btn" onclick="copyWebhookUrl()">Copy URL</button>
+      </div>
+
+      <div class="logs-section">
+        <div class="logs-header">
+          <h3 class="logs-title">Request Logs</h3>
+          <div class="logs-actions">
+            <span class="log-count" id="logCount">Loading...</span>
+            <button class="clear-btn" onclick="showClearConfirmation()">Clear All Logs</button>
+          </div>
+        </div>
+        
+        <div class="filter-section">
+          <div class="date-filters">
+            <div class="filter-group">
+              <label for="startDate">From Date:</label>
+              <input type="date" id="startDate" class="date-input">
+            </div>
+            <div class="filter-group">
+              <label for="endDate">To Date:</label>
+              <input type="date" id="endDate" class="date-input">
+            </div>
+            <div class="filter-actions">
+              <button class="filter-btn" onclick="applyDateFilter()">Apply Filter</button>
+              <button class="clear-filter-btn" onclick="clearDateFilter()">Clear Filter</button>
+            </div>
+          </div>
+        </div>
+        
+        <div id="logsTable">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading logs...</p>
+          </div>
+        </div>
+        
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+
+    <!-- Modal for log details -->
+    <div id="logModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Log Details</h3>
+          <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Modal content will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for clear confirmation -->
+    <div id="clearModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Clear All Logs</h3>
+          <span class="close" onclick="closeClearModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="clear-warning">
+            <div class="warning-icon">⚠️</div>
+            <h4>Are you sure you want to clear all logs?</h4>
+            <p>This action cannot be undone. All webhook request logs will be permanently deleted.</p>
+          </div>
+          <div class="clear-actions">
+            <button class="cancel-btn" onclick="closeClearModal()">Cancel</button>
+            <button class="confirm-clear-btn" onclick="clearAllLogs()">Clear All Logs</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>
